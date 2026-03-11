@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>Dashboard</h2>
+    <div class="user-info" *ngIf="user">
+      <img [src]="user.avatar_url" [alt]="user.login" class="avatar">
+      <span>{{ user.name || user.login }}</span>
+    </div>
+  </div>
+
+  <div class="repositories-section">
+    <h3>Your Repositories</h3>
+    
+    <div *ngIf="loading" class="loading">
+      <p>Loading repositories...</p>
+    </div>
+
+    <div *ngIf="error" class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadRepositories()" class="btn-retry">Retry</button>
+    </div>
+
+    <div *ngIf="!loading && !error && repositories.length === 0" class="empty-state">
+      <p>No repositories found.</p>
+    </div>
+
+    <div *ngIf="!loading && !error && repositories.length > 0" class="repo-grid">
+      <div 
+        *ngFor="let repo of repositories" 
+        class="repo-card"
+        (click)="navigateToPRs(repo)"
+      >
+        <h4>{{ repo.name }}</h4>
+        <p class="repo-full-name">{{ repo.full_name }}</p>
+      </div>
+    </div>
+  </div>
+</div>

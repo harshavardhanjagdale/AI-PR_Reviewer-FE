@@ -1,0 +1,37 @@
+<div class="pr-list-container">
+  <div class="header">
+    <h2>Pull Requests - {{ owner }}/{{ repo }}</h2>
+    <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading pull requests...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadPullRequests()" class="btn-retry">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && pullRequests.length === 0" class="empty-state">
+    <p>No open pull requests found.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && pullRequests.length > 0" class="pr-list">
+    <div 
+      *ngFor="let pr of pullRequests" 
+      class="pr-item"
+      (click)="navigateToPR(pr.number)"
+    >
+      <div class="pr-header">
+        <h3>#{{ pr.number }} - {{ pr.title }}</h3>
+        <span class="pr-state" [class.open]="pr.state === 'open'">{{ pr.state }}</span>
+      </div>
+      <div class="pr-meta">
+        <span>By {{ pr.user }}</span>
+        <span>•</span>
+        <span>{{ formatDate(pr.created_at) }}</span>
+      </div>
+    </div>
+  </div>
+</div>

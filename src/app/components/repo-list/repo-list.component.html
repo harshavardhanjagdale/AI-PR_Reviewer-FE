@@ -1,0 +1,30 @@
+<div class="repo-list-container">
+  <div class="header">
+    <h2>Repositories</h2>
+    <a routerLink="/dashboard" class="back-link">← Back to Dashboard</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading repositories...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+    <button (click)="loadRepositories()" class="btn-retry">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && repositories.length === 0" class="empty-state">
+    <p>No repositories found.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && repositories.length > 0" class="repo-list">
+    <div 
+      *ngFor="let repo of repositories" 
+      class="repo-item"
+      (click)="navigateToPRs(repo)"
+    >
+      <h3>{{ repo.name }}</h3>
+      <p>{{ repo.full_name }}</p>
+    </div>
+  </div>
+</div>

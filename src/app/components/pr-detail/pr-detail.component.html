@@ -1,0 +1,92 @@
+<div class="pr-detail-container">
+  <div class="header">
+    <h2>PR #{{ prNumber }} - {{ owner }}/{{ repo }}</h2>
+    <a [routerLink]="['/repos', owner, repo, 'pulls']" class="back-link">← Back to PRs</a>
+  </div>
+
+  <div *ngIf="error" class="error-banner">
+    <p>{{ error }}</p>
+    <button (click)="loadPRDiff()" class="btn-retry">Retry</button>
+  </div>
+
+  <div class="actions-bar">
+    <button 
+      (click)="analyzePR()" 
+      [disabled]="loadingAnalysis || !diff || loadingDiff"
+      class="btn-analyze"
+    >
+      <span *ngIf="loadingAnalysis">Analyzing...</span>
+      <span *ngIf="!loadingAnalysis">🤖 Analyze with AI</span>
+    </button>
+  </div>
+
+  <!-- AI Analysis Results -->
+  <div *ngIf="analysis" class="analysis-section">
+    <h3>AI Analysis Results</h3>
+    
+    <div class="risk-score-card" [style.background-color]="getRiskColor(analysis.riskScore) + '20'">
+      <div class="risk-score-value" [style.color]="getRiskColor(analysis.riskScore)">
+        {{ analysis.riskScore }}
+      </div>
+      <div class="risk-score-label">{{ getRiskLabel(analysis.riskScore) }}</div>
+    </div>
+
+    <div class="analysis-grid">
+      <div class="analysis-card" *ngIf="analysis.quality.length > 0">
+        <h4>🔍 Code Quality</h4>
+        <ul>
+          <li *ngFor="let issue of analysis.quality">{{ issue }}</li>
+        </ul>
+      </div>
+
+      <div class="analysis-card" *ngIf="analysis.security.length > 0">
+        <h4>🔒 Security</h4>
+        <ul>
+          <li *ngFor="let risk of analysis.security">{{ risk }}</li>
+        </ul>
+      </div>
+
+      <div class="analysis-card" *ngIf="analysis.performance.length > 0">
+        <h4>⚡ Performance</h4>
+        <ul>
+          <li *ngFor="let problem of analysis.performance">{{ problem }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div *ngIf="analysis.quality.length === 0 && analysis.security.length === 0 && analysis.performance.length === 0" class="no-issues">
+      <p>✅ No issues found! Code looks good.</p>
+    </div>
+  </div>
+
+  <!-- PR Diff -->
+  <div class="diff-section">
+    <h3>Pull Request Diff</h3>
+    <div *ngIf="loadingDiff" class="loading">
+      <p>Loading diff...</p>
+    </div>
+    <pre *ngIf="!loadingDiff && diff" class="diff-content">{{ diff }}</pre>
+    <div *ngIf="!loadingDiff && !diff" class="empty-state">
+      <p>No diff available.</p>
+    </div>
+  </div>
+
+  <!-- Post Comment Section -->
+  <div class="comment-section">
+    <h3>Post Review Comment</h3>
+    <textarea 
+      [(ngModel)]="commentText" 
+      placeholder="Enter your review comment..."
+      class="comment-input"
+      rows="5"
+    ></textarea>
+    <button 
+      (click)="postComment()" 
+      [disabled]="postingComment || !commentText.trim()"
+      class="btn-post"
+    >
+      <span *ngIf="postingComment">Posting...</span>
+      <span *ngIf="!postingComment">Post Comment to GitHub</span>
+    </button>
+  </div>
+</div>

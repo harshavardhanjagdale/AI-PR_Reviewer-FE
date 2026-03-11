@@ -1,0 +1,32 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>🤖 AI-Powered PR Reviewer</h1>
+    <p class="subtitle">Automatically review your GitHub pull requests with AI</p>
+    <p class="description">
+      Get instant, intelligent code reviews powered by OpenAI. 
+      Analyze code quality, security risks, and performance issues in seconds.
+    </p>
+    
+    <div class="features">
+      <div class="feature-card">
+        <h3>🔍 Code Quality</h3>
+        <p>Identify code smells and best practice violations</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔒 Security</h3>
+        <p>Detect potential security vulnerabilities</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡ Performance</h3>
+        <p>Find performance bottlenecks and optimization opportunities</p>
+      </div>
+    </div>
+
+    <button class="cta-button" (click)="login()" *ngIf="!authService.isAuthenticated()">
+      Get Started with GitHub
+    </button>
+    <a routerLink="/dashboard" class="cta-button" *ngIf="authService.isAuthenticated()">
+      Go to Dashboard
+    </a>
+  </div>
+</div>
